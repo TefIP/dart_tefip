@@ -7,9 +7,9 @@ import 'package:http/http.dart' as http;
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
-import '../../../../testing/mocks/models/question_request_model_mock.dart';
+import '../../../../testing/mocks/models/ask_single_question_request_model_mock.dart';
 import '../../../../testing/mocks/networking/tef_ip_networking_client_test.dart';
-import '../../../../testing/mocks/shared/success_response_mock.dart';
+import '../../../../testing/mocks/models/answer_model_mock.dart';
 import '../../../../testing/mocks/shared/uri_mock.dart';
 
 void main() {
@@ -28,9 +28,9 @@ void main() {
       registerFallbackValue('');
     });
 
-    test('should return SuccessResponseModel on success', () async {
+    test('should return AnswerModel on success', () async {
       final expectedUrl = TefIpUrlBuilder.build(TefIPEndpoints.ask);
-      final successJson = kSuccessResponse.toJson();
+      final successJson = kAnswerModel.toJson();
       final response = http.Response(jsonEncode(successJson), 200);
 
       when(
@@ -43,17 +43,17 @@ void main() {
       ).thenAnswer((_) async => response);
 
       final result = await ask.post(
-        questionRequest: kQuestionRequest,
+        questionRequest: kAskSingleQuestionRequest,
         client: kHttpClient,
       );
 
-      expect(result, equals(kSuccessResponse));
+      expect(result, equals(kAnswerModel));
 
       verify(
         () => kHttpClient.post(
           Uri.parse(expectedUrl),
           headers: any(named: 'headers'),
-          body: jsonEncode(kQuestionRequest.toJson()),
+          body: jsonEncode(kAskSingleQuestionRequest.toJson()),
         ),
       ).called(1);
     });
@@ -69,7 +69,7 @@ void main() {
 
       expect(
         () => ask.post(
-          questionRequest: kQuestionRequest,
+          questionRequest: kAskSingleQuestionRequest,
           client: kHttpClient,
         ),
         throwsA(isA<TefIPRequestException>()),
@@ -89,7 +89,7 @@ void main() {
 
       expect(
         () => ask.post(
-          questionRequest: kQuestionRequest,
+          questionRequest: kAskSingleQuestionRequest,
           client: kHttpClient,
         ),
         throwsA(isA<TefIPRequestException>()),
@@ -107,7 +107,7 @@ void main() {
 
       expect(
         () => ask.post(
-          questionRequest: kQuestionRequest,
+          questionRequest: kAskSingleQuestionRequest,
           client: kHttpClient,
         ),
         throwsA(isA<TefIPUnexpectedException>()),
