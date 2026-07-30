@@ -30,8 +30,7 @@ void main() {
     });
 
     test('should return SuccessResponseModel on success', () async {
-      final expectedUrl =
-          TefIpUrlBuilder.build(TefIPEndpoints.printText);
+      final expectedUrl = TefIpUrlBuilder.build(TefIPEndpoints.printText);
 
       final successJson = kSuccessResponse.toJson();
       final response = http.Response(jsonEncode(successJson), 200);
@@ -80,8 +79,7 @@ void main() {
     });
 
     test('should rethrow TefIPRequestException', () async {
-      final errorResponse =
-          http.Response('{"message":"Bad request"}', 400);
+      final errorResponse = http.Response('{"message":"Bad request"}', 400);
 
       when(
         () => kHttpClient.post(
