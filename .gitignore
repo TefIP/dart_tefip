@@ -33,3 +33,6 @@ migrate_working_dir/
 # Claude
 .claude/
 ~/.claude/
+# Agent plans
+docs/superpowers/
+.superpowers/
