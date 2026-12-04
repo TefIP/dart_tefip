@@ -29,6 +29,18 @@ enum TefIPSalePaymentType {
   @JsonValue('17')
   veroWallet('17'),
 
+  /// Food voucher payment (NFC-e tPag `10`).
+  @JsonValue('10')
+  voucherFood('10'),
+
+  /// Meal voucher payment (NFC-e tPag `11`).
+  @JsonValue('11')
+  voucherMeal('11'),
+
+  /// Fuel voucher payment (NFC-e tPag `13`).
+  @JsonValue('13')
+  voucherFuel('13'),
+
   /// Unknown payment type (fallback).
   @JsonValue('99')
   unknown('99'),

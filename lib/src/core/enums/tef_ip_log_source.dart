@@ -8,6 +8,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 /// - [app]: Application-level logs.
 /// - [router]: Router and request routing logs.
 /// - [http]: HTTP client/server communication logs.
+/// - [relay]: Requests received through the remote command relay.
+/// - [unknown]: A source this SDK version does not recognize yet.
 enum TefIPLogSource {
   /// Application-level logs.
   @JsonValue('app')
@@ -20,4 +22,11 @@ enum TefIPLogSource {
   /// HTTP client/server communication logs.
   @JsonValue('http')
   http,
+
+  /// Requests received through the remote command relay.
+  @JsonValue('relay')
+  relay,
+
+  /// A source this SDK version does not recognize yet.
+  unknown,
 }

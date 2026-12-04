@@ -23,6 +23,36 @@ void main() {
         expect(converter.fromJson('99'), equals(TefIPTransactionType.unknown));
       });
 
+      test('server names resolve to their type', () {
+        expect(
+          converter.fromJson('credit'),
+          equals(TefIPTransactionType.credit),
+        );
+        expect(converter.fromJson('debit'), equals(TefIPTransactionType.debit));
+        expect(converter.fromJson('pix'), equals(TefIPTransactionType.pix));
+        expect(converter.fromJson('money'), equals(TefIPTransactionType.money));
+        expect(
+          converter.fromJson('voucherFood'),
+          equals(TefIPTransactionType.voucherFood),
+        );
+        expect(
+          converter.fromJson('voucherMeal'),
+          equals(TefIPTransactionType.voucherMeal),
+        );
+        expect(
+          converter.fromJson('voucherFuel'),
+          equals(TefIPTransactionType.voucherFuel),
+        );
+      });
+
+      test('server names without a type return unknown', () {
+        expect(
+          converter.fromJson('gift'),
+          equals(TefIPTransactionType.unknown),
+        );
+        expect(converter.fromJson('adm'), equals(TefIPTransactionType.unknown));
+      });
+
       test('unrecognized string returns unknown', () {
         expect(
           converter.fromJson('INVALID'),

@@ -1,6 +1,7 @@
 import 'package:dart_tefip/dart_tefip.dart';
 import 'package:dart_tefip/src/core/builders/headers/tef_ip_headers_builder.dart';
 import 'package:dart_tefip/src/instance/ask/tef_ip_ask.dart';
+import 'package:dart_tefip/src/instance/card/tef_ip_card.dart';
 import 'package:dart_tefip/src/instance/configs/tefip_configs.dart';
 import 'package:dart_tefip/src/instance/display/tef_ip_display_carousel.dart';
 import 'package:dart_tefip/src/instance/display/tef_ip_display_clear.dart';
@@ -69,6 +70,10 @@ void main() {
 
       test('should return TefIPAsk', () {
         expect(tefip.ask, isA<TefIPAsk>());
+      });
+
+      test('should return TefIPCard', () {
+        expect(tefip.card, isA<TefIPCard>());
       });
 
       test('should return TefIPDisplayCarousel', () {

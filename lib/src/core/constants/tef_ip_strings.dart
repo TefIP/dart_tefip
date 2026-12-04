@@ -21,4 +21,7 @@ abstract final class TefIPStrings {
   /// TefIP.baseUrl = TefIPStrings.defaultBaseUrl;
   /// ```
   static const defaultBaseUrl = 'http://localhost:9050';
+
+  /// Header that identifies who requested a charge or a reversal.
+  static const callerNameHeader = 'X-Caller-Name';
 }

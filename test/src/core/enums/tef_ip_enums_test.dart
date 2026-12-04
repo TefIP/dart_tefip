@@ -1,3 +1,6 @@
+import 'package:dart_tefip/src/core/enums/tef_ip_card_attempt_outcome.dart';
+import 'package:dart_tefip/src/core/enums/tef_ip_card_status.dart';
+import 'package:dart_tefip/src/core/enums/tef_ip_card_type.dart';
 import 'package:dart_tefip/src/core/enums/tef_ip_carousel_transition.dart';
 import 'package:dart_tefip/src/core/enums/tef_ip_installment_type.dart';
 import 'package:dart_tefip/src/core/enums/tef_ip_question_type.dart';
@@ -7,8 +10,23 @@ import 'package:test/test.dart';
 
 void main() {
   group('TefIPSalePaymentType', () {
-    test('has exactly 11 values', () {
-      expect(TefIPSalePaymentType.values.length, equals(11));
+    test('has exactly 14 values', () {
+      expect(TefIPSalePaymentType.values.length, equals(14));
+    });
+
+    test('resolves voucher codes', () {
+      expect(
+        TefIPSalePaymentType.fromTPag('10'),
+        equals(TefIPSalePaymentType.voucherFood),
+      );
+      expect(
+        TefIPSalePaymentType.fromTPag('11'),
+        equals(TefIPSalePaymentType.voucherMeal),
+      );
+      expect(
+        TefIPSalePaymentType.fromTPag('13'),
+        equals(TefIPSalePaymentType.voucherFuel),
+      );
     });
 
     test('contains all expected values', () {
@@ -20,6 +38,9 @@ void main() {
           TefIPSalePaymentType.pix,
           TefIPSalePaymentType.money,
           TefIPSalePaymentType.voucher,
+          TefIPSalePaymentType.voucherFood,
+          TefIPSalePaymentType.voucherMeal,
+          TefIPSalePaymentType.voucherFuel,
           TefIPSalePaymentType.gift,
           TefIPSalePaymentType.veroWallet,
           TefIPSalePaymentType.unknown,
@@ -91,6 +112,24 @@ void main() {
           TefIPCarouselTransition.none,
         ]),
       );
+    });
+  });
+
+  group('TefIPCardType', () {
+    test('has exactly 12 values', () {
+      expect(TefIPCardType.values.length, equals(12));
+    });
+  });
+
+  group('TefIPCardStatus', () {
+    test('has exactly 6 values', () {
+      expect(TefIPCardStatus.values.length, equals(6));
+    });
+  });
+
+  group('TefIPCardAttemptOutcome', () {
+    test('has exactly 5 values', () {
+      expect(TefIPCardAttemptOutcome.values.length, equals(5));
     });
   });
 

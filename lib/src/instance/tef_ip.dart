@@ -3,6 +3,7 @@ import 'package:dart_tefip/src/instance/ask/tef_ip_ask.dart';
 import 'package:dart_tefip/src/core/builders/headers/tef_ip_headers_builder.dart';
 import 'package:dart_tefip/src/instance/ask_cancel/tef_ip_ask_cancel.dart';
 import 'package:dart_tefip/src/instance/ask_form/tef_ip_ask_form.dart';
+import 'package:dart_tefip/src/instance/card/tef_ip_card.dart';
 import 'package:dart_tefip/src/instance/configs/tefip_configs.dart';
 import 'package:dart_tefip/src/instance/display/tef_ip_display_carousel.dart';
 import 'package:dart_tefip/src/instance/display/tef_ip_display_clear.dart';
@@ -109,6 +110,11 @@ final class TefIP extends TefIPClientBase {
   ///
   /// Used to request multiple inputs or confirmations from the terminal sequentially.
   TefIPAskForm get askForm => TefIPAskForm();
+
+  /// Provides access to the Card (order queue) endpoint.
+  ///
+  /// Used to queue, query, cancel and complete orders run by the operator.
+  TefIPCard get card => TefIPCard();
 
   /// Provides access to the Display Carousel endpoint.
   ///

@@ -69,6 +69,21 @@ abstract final class TefIPEndpoints {
   static String reversal(String? referenceId) =>
       '/transaction/$referenceId/reversal';
 
+  /// Endpoint used to queue orders (cards) for the operator.
+  static final String card = '/card';
+
+  /// Builds the endpoint of the order identified by [referenceId].
+  ///
+  /// The [referenceId] is percent-encoded, so values such as `Mesa 12/A`
+  /// stay a single path segment.
+  static String cardByReferenceId(String referenceId) =>
+      '$card/${Uri.encodeComponent(referenceId)}';
+
+  /// Builds the endpoint that marks the order identified by [referenceId]
+  /// as resolved outside the terminal.
+  static String cardComplete(String referenceId) =>
+      '${cardByReferenceId(referenceId)}/complete';
+
   /// Endpoint used to initiate or manage transactions.
   static final String transaction = '/transaction';
 

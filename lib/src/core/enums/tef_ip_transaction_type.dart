@@ -50,12 +50,17 @@ enum TefIPTransactionType {
 
   const TefIPTransactionType(this.tPag);
 
-  /// Returns the [TefIPTransactionType] corresponding to the given [tPag] code.
+  /// Returns the [TefIPTransactionType] matching [value].
   ///
-  /// If the code is not recognized, [TefIPTransactionType.unknown] is returned.
-  static TefIPTransactionType fromTPag(String tPag) {
+  /// Matches against [tPag] and also against the Dart enum [name], so both
+  /// `'03'` and `'credit'` (the name the transaction history returns)
+  /// resolve to [TefIPTransactionType.credit].
+  ///
+  /// If the value is not recognized, [TefIPTransactionType.unknown] is
+  /// returned.
+  static TefIPTransactionType fromTPag(String value) {
     return TefIPTransactionType.values.firstWhere(
-      (type) => type.tPag == tPag,
+      (type) => type.tPag == value || type.name == value,
       orElse: () => TefIPTransactionType.unknown,
     );
   }

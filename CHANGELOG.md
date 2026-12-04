@@ -1,3 +1,20 @@
+## 1.6.0
+
+### Added
+- `card` endpoint — order queue: `tefip.card.post(request: CardRequestModel.payment(...))`, `.get`, `.delete` and `.complete` by `referenceId` (percent-encoded in the path)
+- `CardRequestModel` factories: `payment`, `reversalByCard`, `reversalByTransaction`, `printText`, `printImage`, `printXml`, `printAcbr`, `ask`, `askForm`, `notification`, `displayText`, `displayImage`
+- `CardPaymentPayloadModel` and `TefIPCardPaymentType` (`03`, `04`, `10`, `11`, `13`, `17`); `tPag` is omitted when not set so the operator chooses on the terminal
+- `CardResponseModel`, `CardLastAttemptModel`, `CardResultModel`, `CardChargeResultModel`, `CardReversalResultModel` and enums `TefIPCardType`, `TefIPCardStatus`, `TefIPCardAttemptOutcome`
+- `callerName` on `transaction.post` and `reversal.post`, sent as the `X-Caller-Name` header
+- `TransactionModel.cancelledAt`, `.chargeOrigin`, `.chargeIdentification`, `.reversalOrigin`, `.reversalIdentification` and enum `TefIPTransactionOrigin`
+- `displayImage.postSource(request: DisplayImageRequestModel(...))` — shows an image from a URL or base64 (JSON body)
+- `TefIPSalePaymentType.voucherFood` (`'10'`), `.voucherMeal` (`'11'`), `.voucherFuel` (`'13'`)
+- `TefIPLogSource.relay` and `TefIPLogSource.unknown`
+
+### Fixed
+- Logs with source `relay` (or any unknown source) no longer break `log.getAll` and `log.stream`
+- `TransactionModel.type` now decodes the names returned by the transaction history (`credit`, `debit`, `voucherFood`, ...) instead of always `unknown`
+
 ## 1.5.0
 
 ### Added
