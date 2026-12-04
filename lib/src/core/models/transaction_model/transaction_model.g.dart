@@ -41,6 +41,21 @@ _TransactionModel _$TransactionModelFromJson(Map<String, dynamic> json) =>
       updatedAt: const TefIPUnixDateTimeConverter().fromJson(
         (json['updatedAt'] as num?)?.toInt(),
       ),
+      cancelledAt: const TefIPUnixDateTimeConverter().fromJson(
+        (json['cancelledAt'] as num?)?.toInt(),
+      ),
+      chargeOrigin: $enumDecodeNullable(
+        _$TefIPTransactionOriginEnumMap,
+        json['chargeOrigin'],
+        unknownValue: JsonKey.nullForUndefinedEnumValue,
+      ),
+      chargeIdentification: json['chargeIdentification'] as String?,
+      reversalOrigin: $enumDecodeNullable(
+        _$TefIPTransactionOriginEnumMap,
+        json['reversalOrigin'],
+        unknownValue: JsonKey.nullForUndefinedEnumValue,
+      ),
+      reversalIdentification: json['reversalIdentification'] as String?,
       paymentDetails: const TefIPDetailsConverter().fromJson(
         json['paymentDetails'],
       ),
@@ -68,6 +83,13 @@ Map<String, dynamic> _$TransactionModelToJson(
   'acquirer': instance.acquirer,
   'createdAt': const TefIPUnixDateTimeConverter().toJson(instance.createdAt),
   'updatedAt': const TefIPUnixDateTimeConverter().toJson(instance.updatedAt),
+  'cancelledAt': const TefIPUnixDateTimeConverter().toJson(
+    instance.cancelledAt,
+  ),
+  'chargeOrigin': _$TefIPTransactionOriginEnumMap[instance.chargeOrigin],
+  'chargeIdentification': instance.chargeIdentification,
+  'reversalOrigin': _$TefIPTransactionOriginEnumMap[instance.reversalOrigin],
+  'reversalIdentification': instance.reversalIdentification,
   'paymentDetails': const TefIPDetailsConverter().toJson(
     instance.paymentDetails,
   ),
@@ -87,4 +109,9 @@ const _$TefIPInstallmentTypeEnumMap = {
   TefIPInstallmentType.single: 'single',
   TefIPInstallmentType.seller: 'seller',
   TefIPInstallmentType.buyer: 'buyer',
+};
+
+const _$TefIPTransactionOriginEnumMap = {
+  TefIPTransactionOrigin.api: 'api',
+  TefIPTransactionOrigin.terminal: 'terminal',
 };

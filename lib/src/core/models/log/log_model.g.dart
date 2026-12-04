@@ -9,7 +9,11 @@ part of 'log_model.dart';
 _LogModel _$LogModelFromJson(Map<String, dynamic> json) => _LogModel(
   id: (json['id'] as num).toInt(),
   level: $enumDecode(_$TefIPLogLevelEnumMap, json['level']),
-  source: $enumDecode(_$TefIPLogSourceEnumMap, json['source']),
+  source: $enumDecode(
+    _$TefIPLogSourceEnumMap,
+    json['source'],
+    unknownValue: TefIPLogSource.unknown,
+  ),
   message: json['message'] as String,
   details: json['details'] as String?,
   createdAt: const TefIPUnixDateTimeConverter().fromJson(
@@ -40,4 +44,6 @@ const _$TefIPLogSourceEnumMap = {
   TefIPLogSource.app: 'app',
   TefIPLogSource.router: 'router',
   TefIPLogSource.http: 'http',
+  TefIPLogSource.relay: 'relay',
+  TefIPLogSource.unknown: 'unknown',
 };

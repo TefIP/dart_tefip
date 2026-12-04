@@ -3,6 +3,8 @@ import 'package:dart_tefip/src/core/enums/tef_ip_log_source.dart';
 import 'package:dart_tefip/src/core/models/log/log_model.dart';
 import 'package:test/test.dart';
 
+import '../../../../testing/mocks/models/log_model_mock.dart';
+
 void main() {
   group('LogModel', () {
     group('fromJson', () {
@@ -54,6 +56,24 @@ void main() {
         expect(model.source, equals(TefIPLogSource.router));
         expect(model.message, equals('Route not found'));
         expect(model.details, equals('GET /unknown'));
+      });
+
+      test('parses a relay log entry', () {
+        final model = LogModel.fromJson({
+          ...kLog.toJson(),
+          'source': 'relay',
+        });
+
+        expect(model.source, equals(TefIPLogSource.relay));
+      });
+
+      test('falls back to unknown for an unrecognized source', () {
+        final model = LogModel.fromJson({
+          ...kLog.toJson(),
+          'source': 'future_source',
+        });
+
+        expect(model.source, equals(TefIPLogSource.unknown));
       });
 
       test('details and createdAt default to null when absent', () {

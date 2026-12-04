@@ -26,8 +26,11 @@ class TefIPTransactionTypeConverter
   /// - `03` or `credit` → [TefIPTransactionType.credit]
   /// - `04` or `debit` → [TefIPTransactionType.debit]
   /// - `17` or `pix` → [TefIPTransactionType.pix]
+  /// - `01` or `money` → [TefIPTransactionType.money]
+  /// - `10`/`11`/`13` or `voucherFood`/`voucherMeal`/`voucherFuel` → vouchers
   ///
-  /// Any other value results in [TefIPTransactionType.unknown].
+  /// Any other value (e.g. `gift`, `adm`) results in
+  /// [TefIPTransactionType.unknown].
   @override
   TefIPTransactionType fromJson(String json) {
     return TefIPTransactionType.fromTPag(json);

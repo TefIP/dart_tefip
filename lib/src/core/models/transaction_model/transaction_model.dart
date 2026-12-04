@@ -40,6 +40,16 @@ part 'transaction_model.g.dart';
 ///   Uses [TefIPUnixDateTimeConverter] (Unix → DateTime).
 /// - [updatedAt]: Last update timestamp.
 ///   Uses [TefIPUnixDateTimeConverter].
+/// - [cancelledAt]: Cancellation timestamp; null when not cancelled.
+///   Uses [TefIPUnixDateTimeConverter].
+/// - [chargeOrigin]: Who started the charge ([TefIPTransactionOrigin]).
+///   Null for older transactions.
+/// - [chargeIdentification]: Caller name sent in `X-Caller-Name` with the
+///   charge, if any.
+/// - [reversalOrigin]: Who started the reversal ([TefIPTransactionOrigin]).
+///   Null when not reversed or for older transactions.
+/// - [reversalIdentification]: Caller name sent in `X-Caller-Name` with the
+///   reversal, if any.
 /// - [paymentDetails]: Structured payment metadata.
 ///   Uses [TefIPDetailsConverter].
 /// - [reversalDetails]: Structured reversal metadata.
@@ -69,6 +79,13 @@ abstract class TransactionModel with _$TransactionModel {
 
     @TefIPUnixDateTimeConverter() DateTime? createdAt,
     @TefIPUnixDateTimeConverter() DateTime? updatedAt,
+    @TefIPUnixDateTimeConverter() DateTime? cancelledAt,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    TefIPTransactionOrigin? chargeOrigin,
+    String? chargeIdentification,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    TefIPTransactionOrigin? reversalOrigin,
+    String? reversalIdentification,
     @TefIPDetailsConverter() Map<String, dynamic>? paymentDetails,
     @TefIPDetailsConverter() Map<String, dynamic>? reversalDetails,
   }) = _TransactionModel;

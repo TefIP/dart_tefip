@@ -2,6 +2,7 @@ import 'package:dart_tefip/dart_tefip.dart';
 import 'package:dart_tefip/src/core/base/interfaces/endpoint_param_interface.dart';
 import 'package:dart_tefip/src/core/builders/urls/tef_ip_url_builder.dart';
 import 'package:dart_tefip/src/core/constants/tef_ip_endpoints.dart';
+import 'package:dart_tefip/src/core/constants/tef_ip_strings.dart';
 import 'package:dart_tefip/src/core/networking/tef_ip_network_client.dart';
 import 'package:http/http.dart';
 import 'package:http/http.dart' as http;
@@ -26,13 +27,20 @@ interface class TefIPReversal implements EndpointParamInterface {
   String Function(String?) get endpoint => TefIPEndpoints.reversal;
 
   /// Sends a reversal request for a specific transaction.
+  ///
+  /// [callerName] optionally identifies who requested the reversal and is
+  /// sent as the `X-Caller-Name` header. The server accepts 1–64 characters
+  /// from `A-Za-z0-9 ._-` and answers 400 otherwise. The header is omitted
+  /// when `null`.
   Future<TransactionResponseModel> post({
     required String referenceId,
+    String? callerName,
     http.Client? client,
   }) async {
     try {
       return await TefIPNetworkingClient.post<TransactionResponseModel>(
         url: TefIpUrlBuilder.build(endpoint(referenceId)),
+        headers: {TefIPStrings.callerNameHeader: ?callerName},
         client: client,
         onSuccess: (json) => TransactionResponseModel.fromJson(json),
       );

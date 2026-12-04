@@ -34,12 +34,14 @@ void main(List<String> arguments) async {
       type: TefIPTransactionType.pix,
       amount: 777,
     ),
+    callerName: 'Caixa Loja 1',
   );
   print(postTransaction);
 
   // Perform a reversal
   final reversalTransaction = await tefIP.reversal.post(
     referenceId: referenceId,
+    callerName: 'Caixa Loja 1',
   );
   print(reversalTransaction);
 
@@ -48,6 +50,8 @@ void main(List<String> arguments) async {
     referenceId: referenceId,
   );
   print(revertedTransaction);
+  print(revertedTransaction.chargeOrigin);
+  print(revertedTransaction.cancelledAt);
 
   // Print an image
   final printImageResult = await tefIP.printImage.post(
@@ -109,6 +113,14 @@ void main(List<String> arguments) async {
     showCloseButton: false,
   );
   print(displayImageNoCloseButtonResult);
+
+  // Display an image from a base64 string (an http(s) URL also works)
+  final displayImageUrlResult = await tefIP.displayImage.postSource(
+    request: DisplayImageRequestModel(
+      image: await _imageFromPathToBase64('assets/example_display.png'),
+    ),
+  );
+  print(displayImageUrlResult);
 
   // Display text
   final displayTextResult = await tefIP.displayText.post(
@@ -416,6 +428,37 @@ void main(List<String> arguments) async {
     ),
   );
   print(notificationResult);
+
+  // Queue a payment order for the operator (order queue)
+  final cardReferenceId = 'PDV-${DateTime.now().millisecondsSinceEpoch}';
+  final order = await tefIP.card.post(
+    request: CardRequestModel.payment(
+      referenceId: cardReferenceId,
+      description: 'Pedido 42',
+      payload: CardPaymentPayloadModel(
+        amount: 150.0,
+        type: TefIPCardPaymentType.credit,
+      ),
+    ),
+  );
+  print(order.status);
+
+  // Queue a print order
+  final printOrder = await tefIP.card.post(
+    request: CardRequestModel.printText(
+      referenceId: '$cardReferenceId-print',
+      content: List<Map<String, dynamic>>.from(
+        await _jsonFromPath('assets/print_text_example.json'),
+      ),
+    ),
+  );
+  print(printOrder.type);
+
+  // Query and cancel the pending payment order
+  final currentOrder = await tefIP.card.get(referenceId: cardReferenceId);
+  print(currentOrder.status);
+  final cancelledOrder = await tefIP.card.delete(referenceId: cardReferenceId);
+  print(cancelledOrder.status);
 
   // Restart the terminal (will throw 403 for non-Android/iOS)
   try {

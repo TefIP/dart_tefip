@@ -208,6 +208,28 @@ Perform a reversal:
 final reversalTransaction = await tefIP.reversal.post(referenceId: '12345');
 ```
 
+Identify who requested a charge or a reversal with `callerName` (sent as the
+`X-Caller-Name` header: 1–64 characters from `A-Za-z0-9 ._-`, otherwise the
+server answers 400). The history returns it with the origin (`api` or
+`terminal`) and the cancellation date:
+
+```dart
+await tefIP.transaction.post(
+  transactionRequest: TransactionRequestModel(
+    referenceId: '12346',
+    type: TefIPTransactionType.credit,
+    amount: 50.0,
+  ),
+  callerName: 'Caixa Loja 1',
+);
+await tefIP.reversal.post(referenceId: '12346', callerName: 'Caixa Loja 1');
+
+final entry = await tefIP.transaction.get(referenceId: '12346');
+print(entry.chargeOrigin); // TefIPTransactionOrigin.api
+print(entry.chargeIdentification); // Caixa Loja 1
+print(entry.cancelledAt);
+```
+
 ### Sale
 
 Start a sale:
@@ -431,6 +453,13 @@ final displayTextResult = await tefIP.displayText.post(
   ),
 );
 
+final displayUrlResult = await tefIP.displayImage.postSource(
+  request: DisplayImageRequestModel(
+    image: 'https://example.com/promocao.png', // or a base64 string
+    showCloseButton: false,
+  ),
+); // a failed download throws TefIPRequestException with statusCode 502
+
 final displayClearResult = await tefIP.displayClear.post();
 
 final displayPopResult = await tefIP.displayPop.post();
@@ -529,6 +558,46 @@ await tefIP.notification.post(
 );
 ```
 
+### Order Queue (Card)
+
+Queue orders for the operator to run on the terminal. Each
+`CardRequestModel` factory fixes the order type and builds its payload:
+
+```dart
+final order = await tefIP.card.post(
+  request: CardRequestModel.payment(
+    referenceId: 'PDV-PAG-002',
+    description: 'Pedido 42',
+    payload: CardPaymentPayloadModel(
+      amount: 150.0,
+      type: TefIPCardPaymentType.credit, // omit to let the operator choose
+      installments: 3,
+      installmentType: TefIPInstallmentType.seller, // requires type
+    ),
+  ),
+);
+```
+
+Other factories: `reversalByCard`, `reversalByTransaction`, `printText`,
+`printImage`, `printXml`, `printAcbr`, `ask`, `askForm`, `notification`,
+`displayText` and `displayImage`. Resending the same `referenceId` with the
+same body returns the existing order; the same `referenceId` with a different
+body answers 409.
+
+Query, cancel or complete an order by its `referenceId` (percent-encoded in
+the path by the SDK):
+
+```dart
+final current = await tefIP.card.get(referenceId: 'PDV-PAG-002');
+print(current.status); // TefIPCardStatus.completed
+print(current.result?.charge?.nsu);
+
+// Either cancel a pending order...
+await tefIP.card.delete(referenceId: 'PDV-PAG-003');
+// ...or mark it as resolved outside the terminal.
+await tefIP.card.complete(referenceId: 'PDV-PAG-004');
+```
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
@@ -537,10 +606,12 @@ await tefIP.notification.post(
 
 * ✅ Transaction management (pix, debit, credit, money, food/meal/fuel vouchers)
 * ✅ Reversal support
+* ✅ Caller identification (`X-Caller-Name`) and charge/reversal origin in the history
+* ✅ Order queue (`/card`): payment, reversal, print, ask, notification and display orders
 * ✅ Sale management (items, payments, finalize, cancel)
 * ✅ Sale discount and addition management
 * ✅ Terminal info and status queries
-* ✅ Display text, image, and carousel
+* ✅ Display text, image (bytes, URL or base64), and carousel
 * ✅ Printing: text, images, XML, and ACBr content
 * ✅ Question endpoint for terminal input (single and form)
 * ✅ Cancel terminal input

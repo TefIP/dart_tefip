@@ -20,6 +20,7 @@ abstract class LogModel with _$LogModel {
   const factory LogModel({
     required int id,
     required TefIPLogLevel level,
+    @JsonKey(unknownEnumValue: TefIPLogSource.unknown)
     required TefIPLogSource source,
     required String message,
     String? details,

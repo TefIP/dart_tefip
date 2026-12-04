@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 import 'package:dart_tefip/dart_tefip.dart';
 import 'package:dart_tefip/src/core/base/interfaces/endpoint_interface.dart';
@@ -48,6 +49,31 @@ interface class TefIPDisplayImage implements EndpointInterface {
         url: _buildRequestUrl(showCloseButton: showCloseButton),
         body: imageData,
         headers: {'Content-Type': 'application/octet-stream'},
+        client: client,
+        onSuccess: (json) => SuccessResponseModel.fromJson(json),
+      );
+    } on ClientException catch (e) {
+      throw TefIPRequestException(message: e.message, statusCode: -1);
+    } on TefIPRequestException {
+      rethrow;
+    } catch (e) {
+      throw TefIPUnexpectedException(exception: e);
+    }
+  }
+
+  /// Shows an image from a URL or a base64 string, sent as JSON.
+  ///
+  /// When [DisplayImageRequestModel.image] is a URL, the terminal downloads
+  /// it first; a failed download throws [TefIPRequestException] with status
+  /// code 502.
+  Future<SuccessResponseModel> postSource({
+    required DisplayImageRequestModel request,
+    http.Client? client,
+  }) async {
+    try {
+      return await TefIPNetworkingClient.post<SuccessResponseModel>(
+        url: TefIpUrlBuilder.build(endpoint),
+        body: jsonEncode(request.toJson()),
         client: client,
         onSuccess: (json) => SuccessResponseModel.fromJson(json),
       );

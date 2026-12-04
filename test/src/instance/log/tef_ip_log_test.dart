@@ -108,6 +108,29 @@ void main() {
         ).called(1);
       });
 
+      test('should filter by relay source', () async {
+        final expectedUrl = TefIpUrlBuilder.build(
+          TefIPEndpoints.logs,
+          queryParams: {'source': 'relay'},
+        );
+
+        when(
+          () => kHttpClient.get(
+            any(),
+            headers: any(named: 'headers'),
+          ),
+        ).thenAnswer((_) async => http.Response('[]', 200));
+
+        await log.getAll(source: TefIPLogSource.relay, client: kHttpClient);
+
+        verify(
+          () => kHttpClient.get(
+            Uri.parse(expectedUrl),
+            headers: any(named: 'headers'),
+          ),
+        ).called(1);
+      });
+
       test('should throw TefIPRequestException on ClientException', () async {
         when(
           () => kHttpClient.get(

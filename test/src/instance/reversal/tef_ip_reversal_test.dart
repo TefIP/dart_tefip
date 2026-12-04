@@ -9,6 +9,7 @@ import 'package:test/test.dart';
 
 import '../../../../testing/mocks/models/transaction_response_model_mock.dart';
 import '../../../../testing/mocks/networking/tef_ip_networking_client_test.dart';
+import '../../../../testing/mocks/shared/caller_name_mock.dart';
 import '../../../../testing/mocks/shared/reference_id_mock.dart';
 import '../../../../testing/mocks/shared/uri_mock.dart';
 
@@ -57,6 +58,62 @@ void main() {
           headers: any(named: 'headers'),
         ),
       ).called(1);
+    });
+
+    test('should send X-Caller-Name when callerName is provided', () async {
+      when(
+        () => kHttpClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+          encoding: any(named: 'encoding'),
+        ),
+      ).thenAnswer(
+        (_) async =>
+            http.Response(jsonEncode(kTransactionResponse.toJson()), 200),
+      );
+
+      await reversal.post(
+        referenceId: kReferenceId,
+        callerName: kCallerName,
+        client: kHttpClient,
+      );
+
+      final headers =
+          verify(
+                () => kHttpClient.post(
+                  any(),
+                  headers: captureAny(named: 'headers'),
+                ),
+              ).captured.single
+              as Map<String, String>;
+      expect(headers['X-Caller-Name'], equals(kCallerName));
+    });
+
+    test('should omit X-Caller-Name when callerName is null', () async {
+      when(
+        () => kHttpClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+          encoding: any(named: 'encoding'),
+        ),
+      ).thenAnswer(
+        (_) async =>
+            http.Response(jsonEncode(kTransactionResponse.toJson()), 200),
+      );
+
+      await reversal.post(referenceId: kReferenceId, client: kHttpClient);
+
+      final headers =
+          verify(
+                () => kHttpClient.post(
+                  any(),
+                  headers: captureAny(named: 'headers'),
+                ),
+              ).captured.single
+              as Map<String, String>;
+      expect(headers.containsKey('X-Caller-Name'), isFalse);
     });
 
     test('should throw TefIPRequestException on 403 response', () async {

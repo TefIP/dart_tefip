@@ -130,6 +130,7 @@ Complete reference of every getter on `TefIP.instance`:
 | `askForm` | POST | `/ask/form` | `AskFormRequestModel` | `List<AnswerModel>` |
 | `askCancel` | POST | `/ask/cancel` | — | `SuccessResponseModel` |
 | `displayImage` | POST | `/display/image` | `Uint8List` (octet-stream); optional `showCloseButton` query | `SuccessResponseModel` |
+| `displayImage` (`postSource`) | POST | `/display/image` | `DisplayImageRequestModel` (JSON: URL or base64) | `SuccessResponseModel` |
 | `displayText` | POST | `/display/text` | `DisplayTextRequestModel` | `SuccessResponseModel` |
 | `displayCarousel` | POST | `/display/carousel` | `DisplayCarouselRequestModel` | `SuccessResponseModel` |
 | `displayClear` | POST | `/display/clear` | — | `SuccessResponseModel` |
@@ -141,10 +142,10 @@ Complete reference of every getter on `TefIP.instance`:
 | `status` | GET | `/status` | — | `StatusModel` |
 | `info` | GET | `/info` | — | `InfoModel` |
 | `restart` | POST | `/restart` | — | `StatusModel` |
-| `transaction` | POST | `/transaction` | `TransactionRequestModel` | `TransactionResponseModel` |
+| `transaction` | POST | `/transaction` | `TransactionRequestModel`; optional `callerName` → `X-Caller-Name` | `TransactionResponseModel` |
 | `transaction` | GET | `/transaction` | — | `List<TransactionModel>` |
 | `transaction` | GET | `/transaction/{referenceId}` | — | `TransactionModel` |
-| `reversal` | POST | `/transaction/{referenceId}/reversal` | — | `TransactionResponseModel` |
+| `reversal` | POST | `/transaction/{referenceId}/reversal` | optional `callerName` → `X-Caller-Name` | `TransactionResponseModel` |
 | `sale` | GET | `/sale` | — | `SaleCouponModel` |
 | `sale` | POST | `/sale` | `SaleStartRequestModel` | `SaleCouponModel` |
 | `sale` | PATCH | `/sale` | `SaleStartRequestModel` | `SaleCouponModel` |
@@ -172,6 +173,10 @@ Complete reference of every getter on `TefIP.instance`:
 | `log` (zip) | GET | `/logs/zip/download` | filter query params | `Uint8List` |
 | `log` (stream) | GET | `/logs/stream` | — | `Stream<LogModel>` (SSE) |
 | `notification` | POST | `/notification` | `NotificationRequestModel` | `SuccessResponseModel` |
+| `card` | POST | `/card` | `CardRequestModel` | `CardResponseModel` (201 created, 200 idempotent resend) |
+| `card` | GET | `/card/{referenceId}` | — | `CardResponseModel` |
+| `card` | DELETE | `/card/{referenceId}` | — | `CardResponseModel` |
+| `card` (complete) | POST | `/card/{referenceId}/complete` | — | `CardResponseModel` |
 
 ---
 
@@ -183,6 +188,23 @@ Complete reference of every getter on `TefIP.instance`:
   HTTP(S) image URLs, including a mixture of both sources in one carousel.
 - `printAcbr.post(content: ...)` sends raw ACBr content to `/print/acbr` with
   `Content-Type: text/plain`.
+- `displayImage.postSource(request: ...)` sends `{image, showCloseButton}` as
+  JSON; `image` is an HTTP(S) URL or base64. A failed download answers 502.
+
+### Order queue (`/card`) details
+
+- `CardRequestModel` has a private constructor: build it only through its
+  factories (`payment`, `reversalByCard`, `reversalByTransaction`, `printText`,
+  `printImage`, `printXml`, `printAcbr`, `ask`, `askForm`, `notification`,
+  `displayText`, `displayImage`). Each fixes `type` and builds `payload`. It only
+  generates `toJson` (`@Freezed(fromJson: false, copyWith: false)`, no
+  `map`/`when`).
+- `CardPaymentPayloadModel.type` (`TefIPCardPaymentType`, only `03`, `04`, `10`,
+  `11`, `13`, `17`) is omitted from JSON when `null` (operator chooses);
+  `CardRequestModel.payment` throws `ArgumentError` for `seller`/`buyer` without it.
+- `TefIPEndpoints.cardByReferenceId` percent-encodes the `referenceId`
+  (`Mesa 12/A` → `/card/Mesa%2012%2FA`). `/transaction/{referenceId}` paths are
+  not encoded.
 
 ---
 
@@ -232,9 +254,30 @@ Notes:
 | `voucherFuel` | `13` |
 | `unknown` | `99` |
 
+`TefIPTransactionType.fromTPag` (used by `TefIPTransactionTypeConverter`) also
+matches the enum name, because the transaction history returns `type` as a name
+(`credit`, `voucherFood`, ...); names without a value (`gift`, `adm`) become
+`unknown`.
+
 ### `TefIPSalePaymentType` — sale display payment type
 
-`credit`, `debit`, `pix`, `money`, `voucher`, `gift`, `veroWallet`, `adm`, `cancel`, `cancelDigitalWallet`, `unknown`
+`credit`, `debit`, `pix`, `money`, `voucher`, `voucherFood` (`10`), `voucherMeal` (`11`), `voucherFuel` (`13`), `gift`, `veroWallet`, `adm`, `cancel`, `cancelDigitalWallet`, `unknown`
+
+### `TefIPTransactionOrigin` — who started a charge or reversal
+
+`api`, `terminal` (unrecognized values decode as `null`)
+
+### `TefIPCardType`, `TefIPCardStatus`, `TefIPCardAttemptOutcome` — order queue
+
+- `TefIPCardType`: `payment`, `reversal`, `printText`, `printImage`, `printXml`, `printAcbr`, `ask`, `askForm`, `notification`, `displayText`, `displayImage`, `unknown` (JSON in snake case)
+- `TefIPCardStatus`: `pending`, `executing`, `completed`, `reversed`, `cancelled`, `unknown`
+- `TefIPCardAttemptOutcome`: `inFlight`, `succeeded`, `failed`, `interrupted`, `unknown`
+
+`unknown` is the `unknownEnumValue` fallback for values a newer server may add.
+
+### `TefIPCardPaymentType` — `tPag` of a payment order
+
+`credit` (`03`), `debit` (`04`), `voucherFood` (`10`), `voucherMeal` (`11`), `voucherFuel` (`13`), `pix` (`17`)
 
 ### `TefIPQuestionType` — terminal input question types
 
@@ -258,7 +301,7 @@ Notes:
 
 ### `TefIPLogSource` — log origin system
 
-`app`, `router`, `http`
+`app`, `router`, `http`, `relay`, `unknown` (fallback for unrecognized sources)
 
 ---
 
@@ -351,6 +394,11 @@ Notes:
 | `acquirer` | `String?` | Name of the acquirer that processed the transaction |
 | `createdAt` | `DateTime?` | Creation timestamp (Unix → DateTime) |
 | `updatedAt` | `DateTime?` | Update timestamp (Unix → DateTime) |
+| `cancelledAt` | `DateTime?` | Cancellation timestamp (Unix → DateTime) |
+| `chargeOrigin` | `TefIPTransactionOrigin?` | Who started the charge; null for older transactions |
+| `chargeIdentification` | `String?` | `X-Caller-Name` sent with the charge |
+| `reversalOrigin` | `TefIPTransactionOrigin?` | Who started the reversal |
+| `reversalIdentification` | `String?` | `X-Caller-Name` sent with the reversal |
 | `paymentDetails` | `Map<String,dynamic>?` | Payment metadata |
 | `reversalDetails` | `Map<String,dynamic>?` | Reversal metadata |
 

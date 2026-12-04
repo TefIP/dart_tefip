@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TransactionModel {
 
- String? get referenceId;@TefIPTransactionTypeConverter() TefIPTransactionType get type; TefIPTransactionStatus get transactionStatus; TefIPInstallmentType get installmentType; double get amount; int get installments; String? get nsu; String? get cnpj; String? get cAut; String? get tBand; String? get tPag; String? get txid; String? get acquirer;@TefIPUnixDateTimeConverter() DateTime? get createdAt;@TefIPUnixDateTimeConverter() DateTime? get updatedAt;@TefIPDetailsConverter() Map<String, dynamic>? get paymentDetails;@TefIPDetailsConverter() Map<String, dynamic>? get reversalDetails;
+ String? get referenceId;@TefIPTransactionTypeConverter() TefIPTransactionType get type; TefIPTransactionStatus get transactionStatus; TefIPInstallmentType get installmentType; double get amount; int get installments; String? get nsu; String? get cnpj; String? get cAut; String? get tBand; String? get tPag; String? get txid; String? get acquirer;@TefIPUnixDateTimeConverter() DateTime? get createdAt;@TefIPUnixDateTimeConverter() DateTime? get updatedAt;@TefIPUnixDateTimeConverter() DateTime? get cancelledAt;@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) TefIPTransactionOrigin? get chargeOrigin; String? get chargeIdentification;@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) TefIPTransactionOrigin? get reversalOrigin; String? get reversalIdentification;@TefIPDetailsConverter() Map<String, dynamic>? get paymentDetails;@TefIPDetailsConverter() Map<String, dynamic>? get reversalDetails;
 /// Create a copy of TransactionModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $TransactionModelCopyWith<TransactionModel> get copyWith => _$TransactionModelCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionModel&&(identical(other.referenceId, referenceId) || other.referenceId == referenceId)&&(identical(other.type, type) || other.type == type)&&(identical(other.transactionStatus, transactionStatus) || other.transactionStatus == transactionStatus)&&(identical(other.installmentType, installmentType) || other.installmentType == installmentType)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.installments, installments) || other.installments == installments)&&(identical(other.nsu, nsu) || other.nsu == nsu)&&(identical(other.cnpj, cnpj) || other.cnpj == cnpj)&&(identical(other.cAut, cAut) || other.cAut == cAut)&&(identical(other.tBand, tBand) || other.tBand == tBand)&&(identical(other.tPag, tPag) || other.tPag == tPag)&&(identical(other.txid, txid) || other.txid == txid)&&(identical(other.acquirer, acquirer) || other.acquirer == acquirer)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&const DeepCollectionEquality().equals(other.paymentDetails, paymentDetails)&&const DeepCollectionEquality().equals(other.reversalDetails, reversalDetails));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionModel&&(identical(other.referenceId, referenceId) || other.referenceId == referenceId)&&(identical(other.type, type) || other.type == type)&&(identical(other.transactionStatus, transactionStatus) || other.transactionStatus == transactionStatus)&&(identical(other.installmentType, installmentType) || other.installmentType == installmentType)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.installments, installments) || other.installments == installments)&&(identical(other.nsu, nsu) || other.nsu == nsu)&&(identical(other.cnpj, cnpj) || other.cnpj == cnpj)&&(identical(other.cAut, cAut) || other.cAut == cAut)&&(identical(other.tBand, tBand) || other.tBand == tBand)&&(identical(other.tPag, tPag) || other.tPag == tPag)&&(identical(other.txid, txid) || other.txid == txid)&&(identical(other.acquirer, acquirer) || other.acquirer == acquirer)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.chargeOrigin, chargeOrigin) || other.chargeOrigin == chargeOrigin)&&(identical(other.chargeIdentification, chargeIdentification) || other.chargeIdentification == chargeIdentification)&&(identical(other.reversalOrigin, reversalOrigin) || other.reversalOrigin == reversalOrigin)&&(identical(other.reversalIdentification, reversalIdentification) || other.reversalIdentification == reversalIdentification)&&const DeepCollectionEquality().equals(other.paymentDetails, paymentDetails)&&const DeepCollectionEquality().equals(other.reversalDetails, reversalDetails));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,referenceId,type,transactionStatus,installmentType,amount,installments,nsu,cnpj,cAut,tBand,tPag,txid,acquirer,createdAt,updatedAt,const DeepCollectionEquality().hash(paymentDetails),const DeepCollectionEquality().hash(reversalDetails));
+int get hashCode => Object.hashAll([runtimeType,referenceId,type,transactionStatus,installmentType,amount,installments,nsu,cnpj,cAut,tBand,tPag,txid,acquirer,createdAt,updatedAt,cancelledAt,chargeOrigin,chargeIdentification,reversalOrigin,reversalIdentification,const DeepCollectionEquality().hash(paymentDetails),const DeepCollectionEquality().hash(reversalDetails)]);
 
 @override
 String toString() {
-  return 'TransactionModel(referenceId: $referenceId, type: $type, transactionStatus: $transactionStatus, installmentType: $installmentType, amount: $amount, installments: $installments, nsu: $nsu, cnpj: $cnpj, cAut: $cAut, tBand: $tBand, tPag: $tPag, txid: $txid, acquirer: $acquirer, createdAt: $createdAt, updatedAt: $updatedAt, paymentDetails: $paymentDetails, reversalDetails: $reversalDetails)';
+  return 'TransactionModel(referenceId: $referenceId, type: $type, transactionStatus: $transactionStatus, installmentType: $installmentType, amount: $amount, installments: $installments, nsu: $nsu, cnpj: $cnpj, cAut: $cAut, tBand: $tBand, tPag: $tPag, txid: $txid, acquirer: $acquirer, createdAt: $createdAt, updatedAt: $updatedAt, cancelledAt: $cancelledAt, chargeOrigin: $chargeOrigin, chargeIdentification: $chargeIdentification, reversalOrigin: $reversalOrigin, reversalIdentification: $reversalIdentification, paymentDetails: $paymentDetails, reversalDetails: $reversalDetails)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $TransactionModelCopyWith<$Res>  {
   factory $TransactionModelCopyWith(TransactionModel value, $Res Function(TransactionModel) _then) = _$TransactionModelCopyWithImpl;
 @useResult
 $Res call({
- String? referenceId,@TefIPTransactionTypeConverter() TefIPTransactionType type, TefIPTransactionStatus transactionStatus, TefIPInstallmentType installmentType, double amount, int installments, String? nsu, String? cnpj, String? cAut, String? tBand, String? tPag, String? txid, String? acquirer,@TefIPUnixDateTimeConverter() DateTime? createdAt,@TefIPUnixDateTimeConverter() DateTime? updatedAt,@TefIPDetailsConverter() Map<String, dynamic>? paymentDetails,@TefIPDetailsConverter() Map<String, dynamic>? reversalDetails
+ String? referenceId,@TefIPTransactionTypeConverter() TefIPTransactionType type, TefIPTransactionStatus transactionStatus, TefIPInstallmentType installmentType, double amount, int installments, String? nsu, String? cnpj, String? cAut, String? tBand, String? tPag, String? txid, String? acquirer,@TefIPUnixDateTimeConverter() DateTime? createdAt,@TefIPUnixDateTimeConverter() DateTime? updatedAt,@TefIPUnixDateTimeConverter() DateTime? cancelledAt,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) TefIPTransactionOrigin? chargeOrigin, String? chargeIdentification,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) TefIPTransactionOrigin? reversalOrigin, String? reversalIdentification,@TefIPDetailsConverter() Map<String, dynamic>? paymentDetails,@TefIPDetailsConverter() Map<String, dynamic>? reversalDetails
 });
 
 
@@ -65,7 +65,7 @@ class _$TransactionModelCopyWithImpl<$Res>
 
 /// Create a copy of TransactionModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? referenceId = freezed,Object? type = null,Object? transactionStatus = null,Object? installmentType = null,Object? amount = null,Object? installments = null,Object? nsu = freezed,Object? cnpj = freezed,Object? cAut = freezed,Object? tBand = freezed,Object? tPag = freezed,Object? txid = freezed,Object? acquirer = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? paymentDetails = freezed,Object? reversalDetails = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? referenceId = freezed,Object? type = null,Object? transactionStatus = null,Object? installmentType = null,Object? amount = null,Object? installments = null,Object? nsu = freezed,Object? cnpj = freezed,Object? cAut = freezed,Object? tBand = freezed,Object? tPag = freezed,Object? txid = freezed,Object? acquirer = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? cancelledAt = freezed,Object? chargeOrigin = freezed,Object? chargeIdentification = freezed,Object? reversalOrigin = freezed,Object? reversalIdentification = freezed,Object? paymentDetails = freezed,Object? reversalDetails = freezed,}) {
   return _then(_self.copyWith(
 referenceId: freezed == referenceId ? _self.referenceId : referenceId // ignore: cast_nullable_to_non_nullable
 as String?,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -82,7 +82,12 @@ as String?,txid: freezed == txid ? _self.txid : txid // ignore: cast_nullable_to
 as String?,acquirer: freezed == acquirer ? _self.acquirer : acquirer // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,paymentDetails: freezed == paymentDetails ? _self.paymentDetails : paymentDetails // ignore: cast_nullable_to_non_nullable
+as DateTime?,cancelledAt: freezed == cancelledAt ? _self.cancelledAt : cancelledAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,chargeOrigin: freezed == chargeOrigin ? _self.chargeOrigin : chargeOrigin // ignore: cast_nullable_to_non_nullable
+as TefIPTransactionOrigin?,chargeIdentification: freezed == chargeIdentification ? _self.chargeIdentification : chargeIdentification // ignore: cast_nullable_to_non_nullable
+as String?,reversalOrigin: freezed == reversalOrigin ? _self.reversalOrigin : reversalOrigin // ignore: cast_nullable_to_non_nullable
+as TefIPTransactionOrigin?,reversalIdentification: freezed == reversalIdentification ? _self.reversalIdentification : reversalIdentification // ignore: cast_nullable_to_non_nullable
+as String?,paymentDetails: freezed == paymentDetails ? _self.paymentDetails : paymentDetails // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,reversalDetails: freezed == reversalDetails ? _self.reversalDetails : reversalDetails // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,
   ));
@@ -169,10 +174,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? referenceId, @TefIPTransactionTypeConverter()  TefIPTransactionType type,  TefIPTransactionStatus transactionStatus,  TefIPInstallmentType installmentType,  double amount,  int installments,  String? nsu,  String? cnpj,  String? cAut,  String? tBand,  String? tPag,  String? txid,  String? acquirer, @TefIPUnixDateTimeConverter()  DateTime? createdAt, @TefIPUnixDateTimeConverter()  DateTime? updatedAt, @TefIPDetailsConverter()  Map<String, dynamic>? paymentDetails, @TefIPDetailsConverter()  Map<String, dynamic>? reversalDetails)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? referenceId, @TefIPTransactionTypeConverter()  TefIPTransactionType type,  TefIPTransactionStatus transactionStatus,  TefIPInstallmentType installmentType,  double amount,  int installments,  String? nsu,  String? cnpj,  String? cAut,  String? tBand,  String? tPag,  String? txid,  String? acquirer, @TefIPUnixDateTimeConverter()  DateTime? createdAt, @TefIPUnixDateTimeConverter()  DateTime? updatedAt, @TefIPUnixDateTimeConverter()  DateTime? cancelledAt, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  TefIPTransactionOrigin? chargeOrigin,  String? chargeIdentification, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  TefIPTransactionOrigin? reversalOrigin,  String? reversalIdentification, @TefIPDetailsConverter()  Map<String, dynamic>? paymentDetails, @TefIPDetailsConverter()  Map<String, dynamic>? reversalDetails)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TransactionModel() when $default != null:
-return $default(_that.referenceId,_that.type,_that.transactionStatus,_that.installmentType,_that.amount,_that.installments,_that.nsu,_that.cnpj,_that.cAut,_that.tBand,_that.tPag,_that.txid,_that.acquirer,_that.createdAt,_that.updatedAt,_that.paymentDetails,_that.reversalDetails);case _:
+return $default(_that.referenceId,_that.type,_that.transactionStatus,_that.installmentType,_that.amount,_that.installments,_that.nsu,_that.cnpj,_that.cAut,_that.tBand,_that.tPag,_that.txid,_that.acquirer,_that.createdAt,_that.updatedAt,_that.cancelledAt,_that.chargeOrigin,_that.chargeIdentification,_that.reversalOrigin,_that.reversalIdentification,_that.paymentDetails,_that.reversalDetails);case _:
   return orElse();
 
 }
@@ -190,10 +195,10 @@ return $default(_that.referenceId,_that.type,_that.transactionStatus,_that.insta
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? referenceId, @TefIPTransactionTypeConverter()  TefIPTransactionType type,  TefIPTransactionStatus transactionStatus,  TefIPInstallmentType installmentType,  double amount,  int installments,  String? nsu,  String? cnpj,  String? cAut,  String? tBand,  String? tPag,  String? txid,  String? acquirer, @TefIPUnixDateTimeConverter()  DateTime? createdAt, @TefIPUnixDateTimeConverter()  DateTime? updatedAt, @TefIPDetailsConverter()  Map<String, dynamic>? paymentDetails, @TefIPDetailsConverter()  Map<String, dynamic>? reversalDetails)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? referenceId, @TefIPTransactionTypeConverter()  TefIPTransactionType type,  TefIPTransactionStatus transactionStatus,  TefIPInstallmentType installmentType,  double amount,  int installments,  String? nsu,  String? cnpj,  String? cAut,  String? tBand,  String? tPag,  String? txid,  String? acquirer, @TefIPUnixDateTimeConverter()  DateTime? createdAt, @TefIPUnixDateTimeConverter()  DateTime? updatedAt, @TefIPUnixDateTimeConverter()  DateTime? cancelledAt, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  TefIPTransactionOrigin? chargeOrigin,  String? chargeIdentification, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  TefIPTransactionOrigin? reversalOrigin,  String? reversalIdentification, @TefIPDetailsConverter()  Map<String, dynamic>? paymentDetails, @TefIPDetailsConverter()  Map<String, dynamic>? reversalDetails)  $default,) {final _that = this;
 switch (_that) {
 case _TransactionModel():
-return $default(_that.referenceId,_that.type,_that.transactionStatus,_that.installmentType,_that.amount,_that.installments,_that.nsu,_that.cnpj,_that.cAut,_that.tBand,_that.tPag,_that.txid,_that.acquirer,_that.createdAt,_that.updatedAt,_that.paymentDetails,_that.reversalDetails);case _:
+return $default(_that.referenceId,_that.type,_that.transactionStatus,_that.installmentType,_that.amount,_that.installments,_that.nsu,_that.cnpj,_that.cAut,_that.tBand,_that.tPag,_that.txid,_that.acquirer,_that.createdAt,_that.updatedAt,_that.cancelledAt,_that.chargeOrigin,_that.chargeIdentification,_that.reversalOrigin,_that.reversalIdentification,_that.paymentDetails,_that.reversalDetails);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +215,10 @@ return $default(_that.referenceId,_that.type,_that.transactionStatus,_that.insta
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? referenceId, @TefIPTransactionTypeConverter()  TefIPTransactionType type,  TefIPTransactionStatus transactionStatus,  TefIPInstallmentType installmentType,  double amount,  int installments,  String? nsu,  String? cnpj,  String? cAut,  String? tBand,  String? tPag,  String? txid,  String? acquirer, @TefIPUnixDateTimeConverter()  DateTime? createdAt, @TefIPUnixDateTimeConverter()  DateTime? updatedAt, @TefIPDetailsConverter()  Map<String, dynamic>? paymentDetails, @TefIPDetailsConverter()  Map<String, dynamic>? reversalDetails)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? referenceId, @TefIPTransactionTypeConverter()  TefIPTransactionType type,  TefIPTransactionStatus transactionStatus,  TefIPInstallmentType installmentType,  double amount,  int installments,  String? nsu,  String? cnpj,  String? cAut,  String? tBand,  String? tPag,  String? txid,  String? acquirer, @TefIPUnixDateTimeConverter()  DateTime? createdAt, @TefIPUnixDateTimeConverter()  DateTime? updatedAt, @TefIPUnixDateTimeConverter()  DateTime? cancelledAt, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  TefIPTransactionOrigin? chargeOrigin,  String? chargeIdentification, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  TefIPTransactionOrigin? reversalOrigin,  String? reversalIdentification, @TefIPDetailsConverter()  Map<String, dynamic>? paymentDetails, @TefIPDetailsConverter()  Map<String, dynamic>? reversalDetails)?  $default,) {final _that = this;
 switch (_that) {
 case _TransactionModel() when $default != null:
-return $default(_that.referenceId,_that.type,_that.transactionStatus,_that.installmentType,_that.amount,_that.installments,_that.nsu,_that.cnpj,_that.cAut,_that.tBand,_that.tPag,_that.txid,_that.acquirer,_that.createdAt,_that.updatedAt,_that.paymentDetails,_that.reversalDetails);case _:
+return $default(_that.referenceId,_that.type,_that.transactionStatus,_that.installmentType,_that.amount,_that.installments,_that.nsu,_that.cnpj,_that.cAut,_that.tBand,_that.tPag,_that.txid,_that.acquirer,_that.createdAt,_that.updatedAt,_that.cancelledAt,_that.chargeOrigin,_that.chargeIdentification,_that.reversalOrigin,_that.reversalIdentification,_that.paymentDetails,_that.reversalDetails);case _:
   return null;
 
 }
@@ -225,7 +230,7 @@ return $default(_that.referenceId,_that.type,_that.transactionStatus,_that.insta
 @JsonSerializable()
 
 class _TransactionModel implements TransactionModel {
-  const _TransactionModel({this.referenceId, @TefIPTransactionTypeConverter() this.type = TefIPTransactionType.unknown, this.transactionStatus = TefIPTransactionStatus.unknown, this.installmentType = TefIPInstallmentType.single, this.amount = 0.0, this.installments = 1, this.nsu, this.cnpj, this.cAut, this.tBand, this.tPag, this.txid, this.acquirer, @TefIPUnixDateTimeConverter() this.createdAt, @TefIPUnixDateTimeConverter() this.updatedAt, @TefIPDetailsConverter() final  Map<String, dynamic>? paymentDetails, @TefIPDetailsConverter() final  Map<String, dynamic>? reversalDetails}): _paymentDetails = paymentDetails,_reversalDetails = reversalDetails;
+  const _TransactionModel({this.referenceId, @TefIPTransactionTypeConverter() this.type = TefIPTransactionType.unknown, this.transactionStatus = TefIPTransactionStatus.unknown, this.installmentType = TefIPInstallmentType.single, this.amount = 0.0, this.installments = 1, this.nsu, this.cnpj, this.cAut, this.tBand, this.tPag, this.txid, this.acquirer, @TefIPUnixDateTimeConverter() this.createdAt, @TefIPUnixDateTimeConverter() this.updatedAt, @TefIPUnixDateTimeConverter() this.cancelledAt, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.chargeOrigin, this.chargeIdentification, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.reversalOrigin, this.reversalIdentification, @TefIPDetailsConverter() final  Map<String, dynamic>? paymentDetails, @TefIPDetailsConverter() final  Map<String, dynamic>? reversalDetails}): _paymentDetails = paymentDetails,_reversalDetails = reversalDetails;
   factory _TransactionModel.fromJson(Map<String, dynamic> json) => _$TransactionModelFromJson(json);
 
 @override final  String? referenceId;
@@ -243,6 +248,11 @@ class _TransactionModel implements TransactionModel {
 @override final  String? acquirer;
 @override@TefIPUnixDateTimeConverter() final  DateTime? createdAt;
 @override@TefIPUnixDateTimeConverter() final  DateTime? updatedAt;
+@override@TefIPUnixDateTimeConverter() final  DateTime? cancelledAt;
+@override@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) final  TefIPTransactionOrigin? chargeOrigin;
+@override final  String? chargeIdentification;
+@override@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) final  TefIPTransactionOrigin? reversalOrigin;
+@override final  String? reversalIdentification;
  final  Map<String, dynamic>? _paymentDetails;
 @override@TefIPDetailsConverter() Map<String, dynamic>? get paymentDetails {
   final value = _paymentDetails;
@@ -275,16 +285,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransactionModel&&(identical(other.referenceId, referenceId) || other.referenceId == referenceId)&&(identical(other.type, type) || other.type == type)&&(identical(other.transactionStatus, transactionStatus) || other.transactionStatus == transactionStatus)&&(identical(other.installmentType, installmentType) || other.installmentType == installmentType)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.installments, installments) || other.installments == installments)&&(identical(other.nsu, nsu) || other.nsu == nsu)&&(identical(other.cnpj, cnpj) || other.cnpj == cnpj)&&(identical(other.cAut, cAut) || other.cAut == cAut)&&(identical(other.tBand, tBand) || other.tBand == tBand)&&(identical(other.tPag, tPag) || other.tPag == tPag)&&(identical(other.txid, txid) || other.txid == txid)&&(identical(other.acquirer, acquirer) || other.acquirer == acquirer)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&const DeepCollectionEquality().equals(other._paymentDetails, _paymentDetails)&&const DeepCollectionEquality().equals(other._reversalDetails, _reversalDetails));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransactionModel&&(identical(other.referenceId, referenceId) || other.referenceId == referenceId)&&(identical(other.type, type) || other.type == type)&&(identical(other.transactionStatus, transactionStatus) || other.transactionStatus == transactionStatus)&&(identical(other.installmentType, installmentType) || other.installmentType == installmentType)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.installments, installments) || other.installments == installments)&&(identical(other.nsu, nsu) || other.nsu == nsu)&&(identical(other.cnpj, cnpj) || other.cnpj == cnpj)&&(identical(other.cAut, cAut) || other.cAut == cAut)&&(identical(other.tBand, tBand) || other.tBand == tBand)&&(identical(other.tPag, tPag) || other.tPag == tPag)&&(identical(other.txid, txid) || other.txid == txid)&&(identical(other.acquirer, acquirer) || other.acquirer == acquirer)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.chargeOrigin, chargeOrigin) || other.chargeOrigin == chargeOrigin)&&(identical(other.chargeIdentification, chargeIdentification) || other.chargeIdentification == chargeIdentification)&&(identical(other.reversalOrigin, reversalOrigin) || other.reversalOrigin == reversalOrigin)&&(identical(other.reversalIdentification, reversalIdentification) || other.reversalIdentification == reversalIdentification)&&const DeepCollectionEquality().equals(other._paymentDetails, _paymentDetails)&&const DeepCollectionEquality().equals(other._reversalDetails, _reversalDetails));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,referenceId,type,transactionStatus,installmentType,amount,installments,nsu,cnpj,cAut,tBand,tPag,txid,acquirer,createdAt,updatedAt,const DeepCollectionEquality().hash(_paymentDetails),const DeepCollectionEquality().hash(_reversalDetails));
+int get hashCode => Object.hashAll([runtimeType,referenceId,type,transactionStatus,installmentType,amount,installments,nsu,cnpj,cAut,tBand,tPag,txid,acquirer,createdAt,updatedAt,cancelledAt,chargeOrigin,chargeIdentification,reversalOrigin,reversalIdentification,const DeepCollectionEquality().hash(_paymentDetails),const DeepCollectionEquality().hash(_reversalDetails)]);
 
 @override
 String toString() {
-  return 'TransactionModel(referenceId: $referenceId, type: $type, transactionStatus: $transactionStatus, installmentType: $installmentType, amount: $amount, installments: $installments, nsu: $nsu, cnpj: $cnpj, cAut: $cAut, tBand: $tBand, tPag: $tPag, txid: $txid, acquirer: $acquirer, createdAt: $createdAt, updatedAt: $updatedAt, paymentDetails: $paymentDetails, reversalDetails: $reversalDetails)';
+  return 'TransactionModel(referenceId: $referenceId, type: $type, transactionStatus: $transactionStatus, installmentType: $installmentType, amount: $amount, installments: $installments, nsu: $nsu, cnpj: $cnpj, cAut: $cAut, tBand: $tBand, tPag: $tPag, txid: $txid, acquirer: $acquirer, createdAt: $createdAt, updatedAt: $updatedAt, cancelledAt: $cancelledAt, chargeOrigin: $chargeOrigin, chargeIdentification: $chargeIdentification, reversalOrigin: $reversalOrigin, reversalIdentification: $reversalIdentification, paymentDetails: $paymentDetails, reversalDetails: $reversalDetails)';
 }
 
 
@@ -295,7 +305,7 @@ abstract mixin class _$TransactionModelCopyWith<$Res> implements $TransactionMod
   factory _$TransactionModelCopyWith(_TransactionModel value, $Res Function(_TransactionModel) _then) = __$TransactionModelCopyWithImpl;
 @override @useResult
 $Res call({
- String? referenceId,@TefIPTransactionTypeConverter() TefIPTransactionType type, TefIPTransactionStatus transactionStatus, TefIPInstallmentType installmentType, double amount, int installments, String? nsu, String? cnpj, String? cAut, String? tBand, String? tPag, String? txid, String? acquirer,@TefIPUnixDateTimeConverter() DateTime? createdAt,@TefIPUnixDateTimeConverter() DateTime? updatedAt,@TefIPDetailsConverter() Map<String, dynamic>? paymentDetails,@TefIPDetailsConverter() Map<String, dynamic>? reversalDetails
+ String? referenceId,@TefIPTransactionTypeConverter() TefIPTransactionType type, TefIPTransactionStatus transactionStatus, TefIPInstallmentType installmentType, double amount, int installments, String? nsu, String? cnpj, String? cAut, String? tBand, String? tPag, String? txid, String? acquirer,@TefIPUnixDateTimeConverter() DateTime? createdAt,@TefIPUnixDateTimeConverter() DateTime? updatedAt,@TefIPUnixDateTimeConverter() DateTime? cancelledAt,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) TefIPTransactionOrigin? chargeOrigin, String? chargeIdentification,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) TefIPTransactionOrigin? reversalOrigin, String? reversalIdentification,@TefIPDetailsConverter() Map<String, dynamic>? paymentDetails,@TefIPDetailsConverter() Map<String, dynamic>? reversalDetails
 });
 
 
@@ -312,7 +322,7 @@ class __$TransactionModelCopyWithImpl<$Res>
 
 /// Create a copy of TransactionModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? referenceId = freezed,Object? type = null,Object? transactionStatus = null,Object? installmentType = null,Object? amount = null,Object? installments = null,Object? nsu = freezed,Object? cnpj = freezed,Object? cAut = freezed,Object? tBand = freezed,Object? tPag = freezed,Object? txid = freezed,Object? acquirer = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? paymentDetails = freezed,Object? reversalDetails = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? referenceId = freezed,Object? type = null,Object? transactionStatus = null,Object? installmentType = null,Object? amount = null,Object? installments = null,Object? nsu = freezed,Object? cnpj = freezed,Object? cAut = freezed,Object? tBand = freezed,Object? tPag = freezed,Object? txid = freezed,Object? acquirer = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? cancelledAt = freezed,Object? chargeOrigin = freezed,Object? chargeIdentification = freezed,Object? reversalOrigin = freezed,Object? reversalIdentification = freezed,Object? paymentDetails = freezed,Object? reversalDetails = freezed,}) {
   return _then(_TransactionModel(
 referenceId: freezed == referenceId ? _self.referenceId : referenceId // ignore: cast_nullable_to_non_nullable
 as String?,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -329,7 +339,12 @@ as String?,txid: freezed == txid ? _self.txid : txid // ignore: cast_nullable_to
 as String?,acquirer: freezed == acquirer ? _self.acquirer : acquirer // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,paymentDetails: freezed == paymentDetails ? _self._paymentDetails : paymentDetails // ignore: cast_nullable_to_non_nullable
+as DateTime?,cancelledAt: freezed == cancelledAt ? _self.cancelledAt : cancelledAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,chargeOrigin: freezed == chargeOrigin ? _self.chargeOrigin : chargeOrigin // ignore: cast_nullable_to_non_nullable
+as TefIPTransactionOrigin?,chargeIdentification: freezed == chargeIdentification ? _self.chargeIdentification : chargeIdentification // ignore: cast_nullable_to_non_nullable
+as String?,reversalOrigin: freezed == reversalOrigin ? _self.reversalOrigin : reversalOrigin // ignore: cast_nullable_to_non_nullable
+as TefIPTransactionOrigin?,reversalIdentification: freezed == reversalIdentification ? _self.reversalIdentification : reversalIdentification // ignore: cast_nullable_to_non_nullable
+as String?,paymentDetails: freezed == paymentDetails ? _self._paymentDetails : paymentDetails // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,reversalDetails: freezed == reversalDetails ? _self._reversalDetails : reversalDetails // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,
   ));

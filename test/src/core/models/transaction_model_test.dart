@@ -1,8 +1,12 @@
 import 'package:dart_tefip/src/core/enums/tef_ip_installment_type.dart';
+import 'package:dart_tefip/src/core/enums/tef_ip_transaction_origin.dart';
 import 'package:dart_tefip/src/core/enums/tef_ip_transaction_status.dart';
 import 'package:dart_tefip/src/core/enums/tef_ip_transaction_type.dart';
 import 'package:dart_tefip/src/core/models/transaction_model/transaction_model.dart';
 import 'package:test/test.dart';
+
+import '../../../../testing/mocks/models/transaction_model_mock.dart';
+import '../../../../testing/mocks/shared/caller_name_mock.dart';
 
 void main() {
   group('TransactionModel', () {
@@ -37,6 +41,49 @@ void main() {
       test('parses type from tPag code', () {
         final model = TransactionModel.fromJson({'type': '03'});
         expect(model.type, equals(TefIPTransactionType.credit));
+      });
+
+      test('parses type from the history name', () {
+        final model = TransactionModel.fromJson({'type': 'debit'});
+        expect(model.type, equals(TefIPTransactionType.debit));
+      });
+
+      test('parses attribution and cancellation fields', () {
+        final model = TransactionModel.fromJson({
+          ...kTransaction.toJson(),
+          'cancelledAt': 1763560100,
+          'chargeOrigin': 'api',
+          'chargeIdentification': kCallerName,
+          'reversalOrigin': 'terminal',
+          'reversalIdentification': null,
+        });
+
+        expect(
+          model.cancelledAt!.millisecondsSinceEpoch,
+          equals(1763560100 * 1000),
+        );
+        expect(model.chargeOrigin, equals(TefIPTransactionOrigin.api));
+        expect(model.chargeIdentification, equals(kCallerName));
+        expect(model.reversalOrigin, equals(TefIPTransactionOrigin.terminal));
+        expect(model.reversalIdentification, isNull);
+      });
+
+      test('parses a legacy entry without attribution fields', () {
+        final model = TransactionModel.fromJson({
+          ...kTransaction.toJson(),
+          'cancelledAt': null,
+          'chargeOrigin': null,
+          'reversalOrigin': null,
+        });
+
+        expect(model.cancelledAt, isNull);
+        expect(model.chargeOrigin, isNull);
+        expect(model.reversalOrigin, isNull);
+      });
+
+      test('unrecognized origin becomes null', () {
+        final model = TransactionModel.fromJson({'chargeOrigin': 'relay'});
+        expect(model.chargeOrigin, isNull);
       });
 
       test('parses createdAt from Unix seconds', () {

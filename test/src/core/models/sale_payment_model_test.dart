@@ -65,6 +65,25 @@ void main() {
         expect(json.containsKey('type'), isFalse);
       });
 
+      test('voucher types are serialized with their tPag codes', () {
+        const food = SalePaymentModel(
+          type: TefIPSalePaymentType.voucherFood,
+          value: 10.0,
+        );
+        const meal = SalePaymentModel(
+          type: TefIPSalePaymentType.voucherMeal,
+          value: 10.0,
+        );
+        const fuel = SalePaymentModel(
+          type: TefIPSalePaymentType.voucherFuel,
+          value: 10.0,
+        );
+
+        expect(food.toJson()['tPag'], equals('10'));
+        expect(meal.toJson()['tPag'], equals('11'));
+        expect(fuel.toJson()['tPag'], equals('13'));
+      });
+
       test('round-trip fromJson → toJson preserves tPag', () {
         final original = {'id': 'PGTO-001', 'tPag': '01', 'value': 15.0};
         final model = SalePaymentModel.fromJson(original);
