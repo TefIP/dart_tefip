@@ -533,8 +533,17 @@ All public models are exported via `lib/src/core/models/export.dart`.
 
 | Exception | When | Fields |
 |-----------|------|--------|
-| `TefIPRequestException` | HTTP 4xx/5xx or non-2xx response | `statusCode`, `message`, `rawBody` |
-| `TefIPUnexpectedException` | Any unhandled/unexpected error | `exception` |
+| `TefIPRequestException` | HTTP 4xx/5xx or non-2xx response | `statusCode`, `message`, `rawBody`, `outcomeUnknown` |
+| `TefIPUnexpectedException` | Any unhandled/unexpected error | `exception`, `outcomeUnknown` |
+| `ArgumentError` | Input refused before sending (amount, referenceId, sale id, callerName) | `name`, `invalidValue` |
+
+### Money rules (do not weaken)
+
+- A charge or reversal is sent exactly once; no retry and no timeout on `transaction.post` / `reversal.post`.
+- `outcomeUnknown` is `true` for any failure of a money call that may have reached the acquirer: network error,
+  unreadable response, 408 and 5xx. Only the terminal's own `{ "code": 503 }` is `false`.
+- Validate (`TefIPRequestValidator`, `TefIPMoney`) before the `try`, so `ArgumentError` is not wrapped.
+- `TefIPMoney.roundAbnt` shares its test vectors with the server and `js_tefip`.
 
 Network `ClientException` (e.g. connection refused) is caught and re-thrown as `TefIPRequestException(statusCode: -1)`.
 

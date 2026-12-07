@@ -20,10 +20,15 @@ class TefIPRequestException implements Exception {
   /// Useful for debugging or logging purposes.
   final String? rawBody;
 
+  /// `true` when a charge or reversal may have happened. Never resend it;
+  /// check the terminal or the acquirer first.
+  final bool outcomeUnknown;
+
   /// Creates a new [TefIPRequestException].
   const TefIPRequestException({
     required this.message,
     required this.statusCode,
     this.rawBody,
+    this.outcomeUnknown = false,
   });
 }

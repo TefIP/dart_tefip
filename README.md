@@ -120,18 +120,13 @@ By default, requests wait indefinitely — suitable for TEF IP terminals that
 may take an unpredictable amount of time to respond (e.g., waiting for payment
 confirmation on the physical terminal).
 
-To apply a per-call timeout, pass a `timeout` to any endpoint method that accepts it:
+To apply a per-call timeout, pass a `timeout` to an endpoint method that accepts it:
 
 ```dart
-final result = await tefIP.transaction.post(
-  transactionRequest: TransactionRequestModel(
-    referenceId: '12345',
-    type: TefIPTransactionType.pix,
-    amount: 100.00,
-  ),
-  timeout: const Duration(minutes: 2),
-);
+final sale = await tefIP.sale.get(timeout: const Duration(seconds: 10));
 ```
+
+`transaction.post` and `reversal.post` take no timeout: they wait for the customer.
 
 ### Error Handling
 
@@ -155,6 +150,17 @@ try {
   print('Unexpected error: ${e.exception}');
 }
 ```
+
+### Money safety — read before charging
+
+* **Never resend a charge or reversal automatically.**
+* When the exception has `outcomeUnknown == true` (connection lost, HTTP 408 or 5xx, unreadable response) the
+  operation **may have happened**: check the terminal or the acquirer. The only 503 that is safe is the terminal's
+  own "busy" answer. `transaction.get` finding nothing is not proof that no charge happened.
+* Charge amounts must be positive with at most 2 decimals, otherwise `ArgumentError` is thrown and nothing is sent.
+  Round calculated values once with `TefIPMoney.roundAbnt(value)` (ABNT NBR 5891, the terminal rule).
+* A `referenceId` of `/transaction` cannot be empty or have spaces, accents, `/`, `?`, `#` or `%`.
+* `callerName` accepts 1 to 64 characters of `A-Za-z0-9 ._-`.
 
 ### Terminal Info & Status
 

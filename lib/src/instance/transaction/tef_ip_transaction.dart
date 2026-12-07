@@ -5,6 +5,7 @@ import 'package:dart_tefip/src/core/builders/urls/tef_ip_url_builder.dart';
 import 'package:dart_tefip/src/core/constants/tef_ip_endpoints.dart';
 import 'package:dart_tefip/src/core/constants/tef_ip_strings.dart';
 import 'package:dart_tefip/src/core/networking/tef_ip_network_client.dart';
+import 'package:dart_tefip/src/core/utils/validation/tef_ip_request_validator.dart';
 import 'package:http/http.dart';
 import 'package:http/http.dart' as http;
 import 'package:meta/meta.dart';
@@ -48,6 +49,7 @@ interface class TefIPTransaction implements EndpointInterface {
     required String referenceId,
     http.Client? client,
   }) async {
+    TefIPRequestValidator.pathSegment(referenceId, 'referenceId');
     try {
       return await TefIPNetworkingClient.get<TransactionModel>(
         url: TefIpUrlBuilder.build(endpoint, param: referenceId),
@@ -63,6 +65,20 @@ interface class TefIPTransaction implements EndpointInterface {
     }
   }
 
+  TransactionRequestModel _checkedCharge(
+    TransactionRequestModel request,
+    String? callerName,
+  ) {
+    TefIPRequestValidator.callerName(callerName);
+    final referenceId = request.referenceId;
+    if (referenceId != null) {
+      TefIPRequestValidator.pathSegment(referenceId, 'referenceId');
+    }
+    return request.copyWith(
+      amount: TefIPMoney.toChargeAmount(request.amount, 'amount'),
+    );
+  }
+
   /// Creates a new transaction on the terminal.
   ///
   /// Parameters:
@@ -76,20 +92,26 @@ interface class TefIPTransaction implements EndpointInterface {
     String? callerName,
     http.Client? client,
   }) async {
+    final request = _checkedCharge(transactionRequest, callerName);
     try {
       return await TefIPNetworkingClient.post<TransactionResponseModel>(
         url: TefIpUrlBuilder.build(endpoint),
-        body: jsonEncode(transactionRequest.toJson()),
+        body: jsonEncode(request.toJson()),
         headers: {TefIPStrings.callerNameHeader: ?callerName},
         client: client,
+        movesMoney: true,
         onSuccess: (json) => TransactionResponseModel.fromJson(json),
       );
     } on ClientException catch (e) {
-      throw TefIPRequestException(message: e.message, statusCode: -1);
+      throw TefIPRequestException(
+        message: e.message,
+        statusCode: -1,
+        outcomeUnknown: true,
+      );
     } on TefIPRequestException {
       rethrow;
     } catch (e) {
-      throw TefIPUnexpectedException(exception: e);
+      throw TefIPUnexpectedException(exception: e, outcomeUnknown: true);
     }
   }
 }

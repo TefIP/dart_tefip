@@ -4,6 +4,7 @@ import 'package:dart_tefip/src/core/builders/urls/tef_ip_url_builder.dart';
 import 'package:dart_tefip/src/core/constants/tef_ip_endpoints.dart';
 import 'package:dart_tefip/src/core/constants/tef_ip_strings.dart';
 import 'package:dart_tefip/src/core/networking/tef_ip_network_client.dart';
+import 'package:dart_tefip/src/core/utils/validation/tef_ip_request_validator.dart';
 import 'package:http/http.dart';
 import 'package:http/http.dart' as http;
 import 'package:meta/meta.dart';
@@ -37,19 +38,26 @@ interface class TefIPReversal implements EndpointParamInterface {
     String? callerName,
     http.Client? client,
   }) async {
+    TefIPRequestValidator.pathSegment(referenceId, 'referenceId');
+    TefIPRequestValidator.callerName(callerName);
     try {
       return await TefIPNetworkingClient.post<TransactionResponseModel>(
         url: TefIpUrlBuilder.build(endpoint(referenceId)),
         headers: {TefIPStrings.callerNameHeader: ?callerName},
         client: client,
+        movesMoney: true,
         onSuccess: (json) => TransactionResponseModel.fromJson(json),
       );
     } on ClientException catch (e) {
-      throw TefIPRequestException(message: e.message, statusCode: -1);
+      throw TefIPRequestException(
+        message: e.message,
+        statusCode: -1,
+        outcomeUnknown: true,
+      );
     } on TefIPRequestException {
       rethrow;
     } catch (e) {
-      throw TefIPUnexpectedException(exception: e);
+      throw TefIPUnexpectedException(exception: e, outcomeUnknown: true);
     }
   }
 }

@@ -5,6 +5,7 @@ import 'package:dart_tefip/src/core/base/interfaces/endpoint_interface.dart';
 import 'package:dart_tefip/src/core/builders/urls/tef_ip_url_builder.dart';
 import 'package:dart_tefip/src/core/constants/tef_ip_endpoints.dart';
 import 'package:dart_tefip/src/core/networking/tef_ip_network_client.dart';
+import 'package:dart_tefip/src/core/utils/validation/tef_ip_request_validator.dart';
 import 'package:http/http.dart';
 import 'package:http/http.dart' as http;
 import 'package:meta/meta.dart';
@@ -58,6 +59,7 @@ interface class TefIPSalePayment implements EndpointInterface {
     http.Client? client,
     Duration? timeout,
   }) async {
+    TefIPRequestValidator.saleEntryId(paymentId, 'paymentId');
     try {
       return await TefIPNetworkingClient.patch<SalePaymentModel>(
         url: TefIpUrlBuilder.build(TefIPEndpoints.salePaymentById(paymentId)),
@@ -83,6 +85,7 @@ interface class TefIPSalePayment implements EndpointInterface {
     http.Client? client,
     Duration? timeout,
   }) async {
+    TefIPRequestValidator.saleEntryId(paymentId, 'paymentId');
     try {
       return await TefIPNetworkingClient.delete<SaleCouponModel>(
         url: TefIpUrlBuilder.build(TefIPEndpoints.salePaymentById(paymentId)),

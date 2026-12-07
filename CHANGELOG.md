@@ -1,3 +1,20 @@
+## 1.7.0
+
+### Added
+- `outcomeUnknown` on `TefIPRequestException` and `TefIPUnexpectedException`: `true` when a charge or reversal may have happened and must not be resent
+- `TefIPMoney.roundAbnt` (ABNT NBR 5891, the terminal rule) and `TefIPMoney.toChargeAmount`
+
+### Changed
+- **Input now refused with `ArgumentError` before anything is sent:**
+  - charge amounts that are not positive or have more than 2 decimals (`transaction.post` and `CardRequestModel.payment`)
+  - `/transaction` `referenceId` that is empty or has spaces, accents, `/`, `?`, `#` or `%` (the terminal does not percent-decode it)
+  - sale entry ids that are `clear` or have the same characters
+  - empty, `.` or `..` card `referenceId`
+  - `callerName` outside 1–64 characters of `A-Za-z0-9 ._-`
+
+### Fixed
+- Error responses that are not JSON (such as the plain text 401) now throw `TefIPRequestException` with the status, instead of `TefIPUnexpectedException`
+
 ## 1.6.0
 
 ### Added

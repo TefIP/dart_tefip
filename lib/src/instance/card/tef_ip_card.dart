@@ -5,6 +5,7 @@ import 'package:dart_tefip/src/core/base/interfaces/endpoint_interface.dart';
 import 'package:dart_tefip/src/core/builders/urls/tef_ip_url_builder.dart';
 import 'package:dart_tefip/src/core/constants/tef_ip_endpoints.dart';
 import 'package:dart_tefip/src/core/networking/tef_ip_network_client.dart';
+import 'package:dart_tefip/src/core/utils/validation/tef_ip_request_validator.dart';
 import 'package:http/http.dart';
 import 'package:http/http.dart' as http;
 import 'package:meta/meta.dart';
@@ -61,6 +62,7 @@ interface class TefIPCard implements EndpointInterface {
     http.Client? client,
     Duration? timeout,
   }) async {
+    TefIPRequestValidator.cardReferenceId(referenceId);
     try {
       return await TefIPNetworkingClient.get<CardResponseModel>(
         url: TefIpUrlBuilder.build(
@@ -85,6 +87,7 @@ interface class TefIPCard implements EndpointInterface {
     http.Client? client,
     Duration? timeout,
   }) async {
+    TefIPRequestValidator.cardReferenceId(referenceId);
     try {
       return await TefIPNetworkingClient.delete<CardResponseModel>(
         url: TefIpUrlBuilder.build(
@@ -110,6 +113,7 @@ interface class TefIPCard implements EndpointInterface {
     http.Client? client,
     Duration? timeout,
   }) async {
+    TefIPRequestValidator.cardReferenceId(referenceId);
     try {
       return await TefIPNetworkingClient.post<CardResponseModel>(
         url: TefIpUrlBuilder.build(TefIPEndpoints.cardComplete(referenceId)),

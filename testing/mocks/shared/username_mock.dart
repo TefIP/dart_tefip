@@ -1,1 +1,1 @@
-    const kUsername = 'kUsername';
+const kUsername = 'kUsername';

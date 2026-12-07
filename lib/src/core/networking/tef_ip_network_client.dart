@@ -31,6 +31,41 @@ abstract class TefIPNetworkingClient {
     return createClient();
   }
 
+  /// Decodes a success body, or throws keeping the status of any error body.
+  static dynamic _decodeResponse(
+    http.Response response, {
+    bool movesMoney = false,
+  }) {
+    final status = response.statusCode;
+    if (status >= 200 && status < 300) {
+      return jsonDecode(utf8.decode(response.bodyBytes));
+    }
+    final body = utf8.decode(response.bodyBytes, allowMalformed: true);
+    final message = _errorPayload(body)?['message'];
+    throw TefIPRequestException(
+      message: message?.toString() ?? 'Request failed',
+      statusCode: status,
+      rawBody: body,
+      outcomeUnknown: movesMoney && _mayHaveRun(status, body),
+    );
+  }
+
+  static Map<dynamic, dynamic>? _errorPayload(String body) {
+    try {
+      final decoded = jsonDecode(body);
+      return decoded is Map ? decoded : null;
+    } on FormatException {
+      return null;
+    }
+  }
+
+  /// Only the terminal's own 503 proves the acquirer was not called; a proxy or
+  /// relay 503 does not.
+  static bool _mayHaveRun(int status, String body) {
+    if (status == 503) return _errorPayload(body)?['code'] != 503;
+    return status == 408 || status >= 500;
+  }
+
   /// Performs an HTTP GET request to [url] and returns a typed result.
   ///
   /// Parameters:
@@ -78,18 +113,7 @@ abstract class TefIPNetworkingClient {
         return response.body as T;
       }
 
-      final body = utf8.decode(response.bodyBytes);
-      final decoded = jsonDecode(body);
-
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw TefIPRequestException(
-          message: decoded is Map && decoded['message'] != null
-              ? decoded['message'].toString()
-              : 'Request failed',
-          statusCode: response.statusCode,
-          rawBody: body,
-        );
-      }
+      final decoded = _decodeResponse(response);
 
       if (onSuccess == null) {
         throw ArgumentError(
@@ -164,6 +188,7 @@ abstract class TefIPNetworkingClient {
     Map<String, String>? headers,
     http.Client? client,
     Duration? timeout,
+    bool movesMoney = false,
   }) async {
     final internalClient = client == null;
     client ??= _streamingHttpClient();
@@ -187,18 +212,7 @@ abstract class TefIPNetworkingClient {
         return response.body as T;
       }
 
-      final responseBody = utf8.decode(response.bodyBytes);
-      final decoded = jsonDecode(responseBody);
-
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw TefIPRequestException(
-          message: decoded is Map && decoded['message'] != null
-              ? decoded['message'].toString()
-              : 'Request failed',
-          statusCode: response.statusCode,
-          rawBody: responseBody,
-        );
-      }
+      final decoded = _decodeResponse(response, movesMoney: movesMoney);
 
       if (onSuccess == null) {
         throw ArgumentError(
@@ -247,18 +261,7 @@ abstract class TefIPNetworkingClient {
         return response.body as T;
       }
 
-      final responseBody = utf8.decode(response.bodyBytes);
-      final decoded = jsonDecode(responseBody);
-
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw TefIPRequestException(
-          message: decoded is Map && decoded['message'] != null
-              ? decoded['message'].toString()
-              : 'Request failed',
-          statusCode: response.statusCode,
-          rawBody: responseBody,
-        );
-      }
+      final decoded = _decodeResponse(response);
 
       if (onSuccess == null) {
         throw ArgumentError(
@@ -307,18 +310,7 @@ abstract class TefIPNetworkingClient {
         return response.body as T;
       }
 
-      final responseBody = utf8.decode(response.bodyBytes);
-      final decoded = jsonDecode(responseBody);
-
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw TefIPRequestException(
-          message: decoded is Map && decoded['message'] != null
-              ? decoded['message'].toString()
-              : 'Request failed',
-          statusCode: response.statusCode,
-          rawBody: responseBody,
-        );
-      }
+      final decoded = _decodeResponse(response);
 
       if (onSuccess == null) {
         throw ArgumentError(

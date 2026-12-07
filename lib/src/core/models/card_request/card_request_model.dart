@@ -1,3 +1,4 @@
+import 'package:dart_tefip/src/core/utils/money/tef_ip_money.dart';
 import 'dart:convert';
 
 import 'package:dart_tefip/src/core/enums/tef_ip_card_type.dart';
@@ -64,11 +65,12 @@ abstract class CardRequestModel with _$CardRequestModel {
         'tPag is required when installmentType is seller or buyer',
       );
     }
+    final amount = TefIPMoney.toChargeAmount(payload.amount, 'payload.amount');
     return CardRequestModel._build(
       referenceId: referenceId,
       type: TefIPCardType.payment,
       description: description,
-      payload: _deepCopy(payload.toJson()),
+      payload: {..._deepCopy(payload.toJson()), 'amount': amount},
     );
   }
 
