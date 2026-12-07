@@ -2,7 +2,7 @@
 
 ### Added
 - `outcomeUnknown` on `TefIPRequestException` and `TefIPUnexpectedException`: `true` when a charge or reversal may have happened and must not be resent
-- `TefIPMoney.roundAbnt` (ABNT NBR 5891, the terminal rule) and `TefIPMoney.toChargeAmount`
+- `TefIPMoney.toChargeAmount`
 
 ### Changed
 - **Input now refused with `ArgumentError` before anything is sent:**

@@ -543,7 +543,7 @@ All public models are exported via `lib/src/core/models/export.dart`.
 - `outcomeUnknown` is `true` for any failure of a money call that may have reached the acquirer: network error,
   unreadable response, 408 and 5xx. Only the terminal's own `{ "code": 503 }` is `false`.
 - Validate (`TefIPRequestValidator`, `TefIPMoney`) before the `try`, so `ArgumentError` is not wrapped.
-- `TefIPMoney.roundAbnt` shares its test vectors with the server and `js_tefip`.
+- The SDK never rounds a calculated value; rounding belongs to the POS.
 
 Network `ClientException` (e.g. connection refused) is caught and re-thrown as `TefIPRequestException(statusCode: -1)`.
 

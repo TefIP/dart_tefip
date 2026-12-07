@@ -158,7 +158,7 @@ try {
   operation **may have happened**: check the terminal or the acquirer. The only 503 that is safe is the terminal's
   own "busy" answer. `transaction.get` finding nothing is not proof that no charge happened.
 * Charge amounts must be positive with at most 2 decimals, otherwise `ArgumentError` is thrown and nothing is sent.
-  Round calculated values once with `TefIPMoney.roundAbnt(value)` (ABNT NBR 5891, the terminal rule).
+  Send the value your POS already closed, rounded by the same rule it uses on the fiscal document.
 * A `referenceId` of `/transaction` cannot be empty or have spaces, accents, `/`, `?`, `#` or `%`.
 * `callerName` accepts 1 to 64 characters of `A-Za-z0-9 ._-`.
 
